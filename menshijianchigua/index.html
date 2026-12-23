@@ -1,0 +1,841 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>門事件吃瓜網路爆料_熱門爆料線索_網友吃瓜資訊</title>
+<meta name="description" content="門事件吃瓜網路爆料平臺，彙整熱門門事件線索、網友吃瓜討論與爆料時間線，提供快速過濾與收藏功能。">
+<meta name="keywords" content="門事件吃瓜網路爆料,熱門爆料線索,網友吃瓜資訊">
+<link rel="preconnect" href="https://images.unsplash.com">
+<style>
+:root{
+  --ink:#141a22;
+  --ink-soft:#3c4654;
+  --primary:#e0453c;
+  --primary-dark:#b32d26;
+  --accent:#1fa99b;
+  --accent-soft:#e3f5f2;
+  --bg:#f4f6f8;
+  --card:#ffffff;
+  --line:#dfe4ea;
+  --warm:#f59e0b;
+  --radius:14px;
+  --shadow:0 1px 2px rgba(20,26,34,.06),0 10px 28px rgba(20,26,34,.08);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Microsoft YaHei","Helvetica Neue",Arial,sans-serif;
+  background:var(--bg);
+  color:var(--ink);
+  line-height:1.75;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--primary-dark);text-decoration:none}
+a:hover{text-decoration:underline}
+h1,h2,h3{line-height:1.3;margin:0}
+.wrap{width:min(1160px,92vw);margin-inline:auto}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* header */
+.site-header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{display:flex;align-items:center;gap:1rem;padding:.7rem 0;flex-wrap:wrap}
+.logo{
+  font-size:1.15rem;font-weight:800;letter-spacing:.02em;
+  display:flex;align-items:center;gap:.5rem;color:var(--ink);
+}
+.logo .dot{width:12px;height:12px;border-radius:50%;background:var(--primary);box-shadow:0 0 0 4px rgba(224,69,60,.18)}
+.logo:hover{text-decoration:none}
+.nav-toggle{
+  margin-left:auto;display:none;
+  background:var(--ink);color:#fff;border:0;border-radius:10px;
+  padding:.5rem .8rem;font-size:.9rem;cursor:pointer;
+}
+.main-nav{margin-left:auto}
+.main-nav ul{display:flex;gap:.25rem;list-style:none;margin:0;padding:0;flex-wrap:wrap}
+.main-nav a{
+  display:block;padding:.42rem .72rem;border-radius:9px;
+  color:var(--ink-soft);font-size:.92rem;font-weight:600;
+  transition:background .2s,color .2s;
+}
+.main-nav a:hover,.main-nav a:focus-visible{background:var(--accent-soft);color:var(--ink);text-decoration:none}
+.main-nav a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* hero */
+.hero{
+  position:relative;overflow:hidden;
+  background:linear-gradient(135deg,#1b2430 0%,#2c3a4a 55%,#3a2a2c 100%);
+  color:#f2f5f8;
+  padding:min(6vw,68px) 0 min(5vw,52px);
+}
+.hero::after{
+  content:"";position:absolute;inset:auto -10% -40% auto;
+  width:60vw;height:60vw;border-radius:50%;
+  background:radial-gradient(circle,rgba(224,69,60,.35),transparent 65%);
+  pointer-events:none;
+}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:2.2rem;align-items:center;position:relative;z-index:1}
+.eyebrow{
+  display:inline-block;font-size:.78rem;letter-spacing:.22em;
+  color:#ffc2bd;border:1px solid rgba(255,194,189,.5);
+  padding:.24rem .7rem;border-radius:99px;margin-bottom:1rem;
+}
+.hero h1{font-size:clamp(1.7rem,3.6vw,2.6rem);font-weight:800;letter-spacing:.01em}
+.hero p{color:#cbd5e1;font-size:1rem;margin:.9rem 0 1.4rem;max-width:38em}
+.hero-actions{display:flex;gap:.7rem;flex-wrap:wrap}
+.btn{
+  display:inline-flex;align-items:center;gap:.4rem;
+  padding:.7rem 1.25rem;border-radius:11px;font-weight:700;font-size:.95rem;
+  border:1px solid transparent;cursor:pointer;transition:transform .18s,box-shadow .18s,background .2s;
+}
+.btn:hover{text-decoration:none;transform:translateY(-2px)}
+.btn-primary{background:var(--primary);color:#fff;box-shadow:0 8px 20px rgba(224,69,60,.35)}
+.btn-primary:hover{background:var(--primary-dark)}
+.btn-ghost{background:transparent;color:#f2f5f8;border-color:rgba(242,245,248,.45)}
+.btn-ghost:hover{background:rgba(242,245,248,.12)}
+.btn:focus-visible{outline:3px solid #ffb3ad;outline-offset:2px}
+.hero-figure{border-radius:18px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.12)}
+.hero-figure img{aspect-ratio:4/3;object-fit:cover}
+.stat-row{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem;
+  margin-top:1.8rem;position:relative;z-index:1;
+}
+.stat{
+  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);
+  border-radius:12px;padding:.75rem .9rem;
+}
+.stat b{display:block;font-size:1.25rem;color:#fff}
+.stat span{font-size:.8rem;color:#aeb9c7}
+
+/* section basics */
+section{padding:min(9vw,64px) 0}
+.section-head{max-width:52rem;margin-bottom:1.8rem}
+.section-head h2{font-size:clamp(1.3rem,2.4vw,1.8rem);font-weight:800}
+.section-head p{color:var(--ink-soft);margin:.6rem 0 0;font-size:.98rem}
+.tagline{display:inline-block;font-size:.78rem;font-weight:700;letter-spacing:.16em;color:var(--accent);margin-bottom:.4rem}
+
+/* filter bar */
+.filter-bar{
+  display:flex;gap:.8rem;align-items:center;flex-wrap:wrap;
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:.85rem 1rem;box-shadow:var(--shadow);margin-bottom:1.6rem;
+}
+.filter-bar input[type="search"]{
+  flex:1 1 220px;min-width:180px;
+  padding:.62rem .85rem;border:1px solid var(--line);border-radius:10px;
+  font-size:.95rem;font-family:inherit;background:#fbfcfd;color:var(--ink);
+}
+.filter-bar input[type="search"]:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(31,169,155,.16)}
+.chips{display:flex;gap:.42rem;flex-wrap:wrap}
+.chip{
+  border:1px solid var(--line);background:#fff;color:var(--ink-soft);
+  border-radius:99px;padding:.36rem .85rem;font-size:.85rem;font-weight:600;cursor:pointer;
+  transition:all .18s;
+}
+.chip:hover{border-color:var(--accent);color:var(--ink)}
+.chip[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.chip:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.result-hint{font-size:.85rem;color:var(--ink-soft);margin:0 0 1.2rem}
+
+/* cards */
+.grid{display:grid;gap:1.3rem;grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column;
+  transition:transform .22s ease,box-shadow .22s ease,border-color .22s;
+}
+.card:hover{transform:translateY(-4px);box-shadow:0 16px 40px rgba(20,26,34,.14);border-color:#cfd8e2}
+.card:focus-within{border-color:var(--accent)}
+.thumb{position:relative;overflow:hidden;background:#e8edf2}
+.thumb img{aspect-ratio:16/10;object-fit:cover;transition:transform .5s ease}
+.card:hover .thumb img{transform:scale(1.05)}
+.badge{
+  position:absolute;top:.7rem;left:.7rem;background:rgba(20,26,34,.82);color:#fff;
+  font-size:.74rem;font-weight:700;padding:.24rem .6rem;border-radius:99px;letter-spacing:.04em;
+}
+.card-body{padding:1rem 1.1rem 1.1rem;display:flex;flex-direction:column;gap:.55rem;flex:1}
+.card-body h3{font-size:1.06rem;font-weight:700}
+.card-body p{margin:0;color:var(--ink-soft);font-size:.92rem}
+.meta{font-size:.8rem;color:#7c8794;display:flex;gap:.7rem;flex-wrap:wrap}
+.card-foot{
+  display:flex;align-items:center;gap:.5rem;
+  margin-top:auto;padding-top:.75rem;border-top:1px dashed var(--line);
+}
+.act{
+  display:inline-flex;align-items:center;gap:.35rem;
+  border:1px solid var(--line);background:#fbfcfd;color:var(--ink-soft);
+  border-radius:9px;padding:.32rem .62rem;font-size:.82rem;font-weight:600;cursor:pointer;
+  transition:all .18s;
+}
+.act:hover{border-color:var(--primary);color:var(--primary-dark);background:#fff6f5}
+.act[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);color:#0d7a6e}
+.act.fav[aria-pressed="true"]{background:#fff3e0;border-color:var(--warm);color:#a4650a}
+.act:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* timeline */
+.timeline{position:relative;padding-left:1.6rem;margin:0;list-style:none}
+.timeline::before{content:"";position:absolute;left:.34rem;top:.4rem;bottom:.4rem;width:2px;background:linear-gradient(var(--primary),var(--accent))}
+.timeline li{position:relative;padding:0 0 1.5rem}
+.timeline li::before{
+  content:"";position:absolute;left:-1.6rem;top:.45rem;width:.72rem;height:.72rem;
+  border-radius:50%;background:#fff;border:3px solid var(--primary);
+}
+.timeline time{font-size:.8rem;font-weight:700;color:var(--primary-dark);letter-spacing:.04em}
+.timeline h3{font-size:1rem;margin:.2rem 0 .25rem}
+.timeline p{margin:0;color:var(--ink-soft);font-size:.92rem}
+
+/* two column */
+.two-col{display:grid;grid-template-columns:1.1fr .9fr;gap:2rem;align-items:start}
+.panel{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.4rem;box-shadow:var(--shadow);
+}
+.panel h3{font-size:1.12rem;margin-bottom:.7rem}
+.panel p{color:var(--ink-soft);font-size:.94rem;margin:.55rem 0}
+.panel figure{margin:0 0 1rem;border-radius:12px;overflow:hidden}
+.panel figure img{aspect-ratio:16/9;object-fit:cover}
+.step-list{list-style:none;margin:0;padding:0;display:grid;gap:.9rem}
+.step-list li{display:flex;gap:.8rem;align-items:flex-start}
+.step-num{
+  flex:0 0 auto;width:1.9rem;height:1.9rem;border-radius:9px;
+  display:grid;place-items:center;font-weight:800;font-size:.9rem;
+  background:var(--ink);color:#fff;
+}
+.step-list h4{margin:0;font-size:.98rem}
+.step-list p{margin:.15rem 0 0;font-size:.9rem;color:var(--ink-soft)}
+
+/* faq */
+.faq{display:grid;gap:.75rem;max-width:60rem}
+details{
+  background:var(--card);border:1px solid var(--line);border-radius:12px;
+  padding:.9rem 1.1rem;box-shadow:0 1px 2px rgba(20,26,34,.05);
+  transition:border-color .2s;
+}
+details[open]{border-color:var(--accent)}
+summary{
+  cursor:pointer;font-weight:700;font-size:.98rem;list-style:none;
+  display:flex;justify-content:space-between;gap:1rem;align-items:center;
+}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"＋";color:var(--primary);font-weight:800;transition:transform .2s}
+details[open] summary::after{content:"－"}
+summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+details p{margin:.7rem 0 0;color:var(--ink-soft);font-size:.93rem}
+
+/* footer */
+.site-footer{background:#161d26;color:#b8c2ce;padding:min(7vw,52px) 0 1.4rem}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:1.8rem}
+.site-footer h3{color:#fff;font-size:1rem;margin-bottom:.7rem}
+.site-footer p{font-size:.9rem;margin:.4rem 0}
+.site-footer ul{list-style:none;padding:0;margin:0;display:grid;gap:.45rem}
+.site-footer a{color:#b8c2ce;font-size:.9rem}
+.site-footer a:hover{color:#fff}
+.footer-bottom{
+  margin-top:2rem;padding-top:1rem;border-top:1px solid rgba(255,255,255,.12);
+  font-size:.82rem;color:#8d99a8;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;
+}
+
+/* toast + back to top */
+.toast{
+  position:fixed;left:50%;bottom:2rem;transform:translate(-50%,1.5rem);
+  background:var(--ink);color:#fff;padding:.72rem 1.2rem;border-radius:11px;
+  font-size:.9rem;font-weight:600;box-shadow:0 12px 30px rgba(0,0,0,.3);
+  opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:99;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+#backTop{
+  position:fixed;right:1.1rem;bottom:1.1rem;z-index:80;
+  width:2.9rem;height:2.9rem;border-radius:50%;border:0;cursor:pointer;
+  background:var(--primary);color:#fff;font-size:1.1rem;font-weight:800;
+  box-shadow:0 10px 24px rgba(224,69,60,.4);opacity:0;pointer-events:none;
+  transition:opacity .25s,transform .25s;
+}
+#backTop.show{opacity:1;pointer-events:auto}
+#backTop:hover{transform:translateY(-3px)}
+
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr}
+  .hero-figure{order:-1}
+  .two-col{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:768px){
+  .nav-toggle{display:block}
+  .main-nav{display:none;width:100%;margin-left:0;border-top:1px solid var(--line);padding-top:.6rem}
+  .main-nav.open{display:block}
+  .main-nav ul{flex-direction:column;gap:.2rem}
+  .main-nav a{padding:.6rem .8rem}
+  .stat-row{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr}
+  .grid{grid-template-columns:1fr}
+  .filter-bar{padding:.75rem}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+</style>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebSite",
+  "name":"門事件吃瓜網路爆料",
+  "url":"https://men-shijian.example.com/",
+  "description":"門事件吃瓜網路爆料平臺，彙整熱門門事件線索、網友吃瓜討論與爆料時間線，提供快速過濾與收藏功能。",
+  "inLanguage":"zh-Hans",
+  "publisher":{
+    "@type":"Organization",
+    "name":"門事件吃瓜網路爆料"
+  },
+  "potentialAction":{
+    "@type":"SearchAction",
+    "target":"https://men-shijian.example.com/?q={search_term_string}",
+    "query-input":"required name=search_term_string"
+  }
+}
+</script>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="#top"><span class="dot" aria-hidden="true"></span>門事件吃瓜網路爆料</a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav">選單 ☰</button>
+    <nav class="main-nav" id="mainNav" aria-label="站內導覽">
+      <ul>
+        <li><a href="#feed">熱門線索</a></li>
+        <li><a href="#timeline">事件時間線</a></li>
+        <li><a href="#guide">吃瓜指南</a></li>
+        <li><a href="#insight">觀點解析</a></li>
+        <li><a href="#faq">常見疑問</a></li>
+        <li><a href="#join">爆料入口</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div>
+          <span class="eyebrow">即時線索 · 冷靜吃瓜</span>
+          <h1>門事件吃瓜網路爆料：把混亂線索整理成可驗證的時間軸</h1>
+          <p>在資訊爆炸的夜晚，一條模糊的截圖、一段被反覆轉發的錄音，就足以掀起整片討論區。門事件吃瓜網路爆料把散落各處的說法收攏起來，標記時間、來源與爭議點，讓每一則爆料都有可追溯的脈絡。</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#feed">查看熱門線索</a>
+            <a class="btn btn-ghost" href="#join">提交爆料</a>
+          </div>
+        </div>
+        <figure class="hero-figure">
+          <img src="https://images.unsplash.com/photo-1495020689067-958852a7765e?auto=format&fit=crop&w=900&q=70" alt="報紙與放大鏡並置的桌面，象徵門事件吃瓜網路爆料的線索核查" width="900" height="675" loading="eager" fetchpriority="high">
+        </figure>
+      </div>
+      <div class="stat-row">
+        <div class="stat"><b>1,286</b><span>已整理線索條目</span></div>
+        <div class="stat"><b>37</b><span>追蹤中的門事件</span></div>
+        <div class="stat"><b>96%</b><span>附帶來源標記比例</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="feed">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="tagline">FEED</span>
+        <h2>最新網路爆料線索</h2>
+        <p>每一條卡片都標示事件階段、來源性質與討論熱度。使用下方搜尋框與標籤快速過濾，並可點擊收藏，稍後再回到門事件吃瓜網路爆料清單中繼續追蹤。</p>
+      </div>
+
+      <div class="filter-bar">
+        <label class="sr-only" for="searchInput">搜尋門事件爆料關鍵字</label>
+        <input type="search" id="searchInput" placeholder="搜尋：工作室、代言、錄音、庭審、帳號…" autocomplete="off">
+        <div class="chips" role="group" aria-label="標籤篩選">
+          <button class="chip" data-tag="全部" aria-pressed="true">全部</button>
+          <button class="chip" data-tag="影視" aria-pressed="false">影視</button>
+          <button class="chip" data-tag="消費" aria-pressed="false">消費</button>
+          <button class="chip" data-tag="社群" aria-pressed="false">社群</button>
+          <button class="chip" data-tag="法律" aria-pressed="false">法律</button>
+        </div>
+      </div>
+      <p class="result-hint" id="resultHint" aria-live="polite">顯示全部 8 條線索</p>
+
+      <div class="grid" id="cardGrid">
+
+        <article class="card" data-tag="影視" data-key="工作室 解約 聲明 影視">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=800&q=70" alt="團隊在螢幕前檢視門事件爆料截圖的討論場景" loading="lazy" width="800" height="500">
+            <span class="badge">發酵中</span>
+          </div>
+          <div class="card-body">
+            <h3>某影視門事件：工作室深夜解約聲明引發連環猜測</h3>
+            <p>聲明發布後兩小時內，多個粉絲站同步關閉評論。吃瓜網友整理出聲明用詞與過往幾次門事件公告的差異，成為本輪討論的核心線索。</p>
+            <div class="meta"><span>2026-12-02</span><span>6,412 次閱讀</span></div>
+            <div class="card-foot">
+              <button class="act like" aria-pressed="false"><span>👍</span><span class="num">318</span></button>
+              <button class="act fav" aria-pressed="false"><span>☆</span><span>收藏</span></button>
+              <button class="act copy" data-link="#feed">複製連結</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tag="消費" data-key="代言 品牌 撤換 消費者">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=800&q=70" alt="商場店面櫥窗海報被更換，對應品牌代言門事件的爆料" loading="lazy" width="800" height="500">
+            <span class="badge">已核對</span>
+          </div>
+          <div class="card-body">
+            <h3>代言門事件：品牌方悄然撤換主視覺，客服回應成關鍵</h3>
+            <p>線索匯總顯示三處線下門市海報同步下架，官方帳號僅刪除貼文而未說明原因，網友在門事件吃瓜網路爆料討論區持續比對時間差。</p>
+            <div class="meta"><span>2026-12-01</span><span>5,027 次閱讀</span></div>
+            <div class="card-foot">
+              <button class="act like" aria-pressed="false"><span>👍</span><span class="num">241</span></button>
+              <button class="act fav" aria-pressed="false"><span>☆</span><span>收藏</span></button>
+              <button class="act copy" data-link="#feed">複製連結</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tag="社群" data-key="錄音 帳號 封鎖 社群">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1551818255-e6e10975bc17?auto=format&fit=crop&w=800&q=70" alt="手機螢幕上顯示群組訊息截圖，代表社群門事件的錄音爆料" loading="lazy" width="800" height="500">
+            <span class="badge">爭議</span>
+          </div>
+          <div class="card-body">
+            <h3>錄音門事件：匿名帳號自稱掌握原始檔，要求網友驗證</h3>
+            <p>該帳號在四小時內連續發布三段片段，音質與背景雜音被逐幀分析。多數吃瓜網友傾向暫且存疑，等待可驗證的來源補強。</p>
+            <div class="meta"><span>2026-11-30</span><span>8,905 次閱讀</span></div>
+            <div class="card-foot">
+              <button class="act like" aria-pressed="false"><span>👍</span><span class="num">503</span></button>
+              <button class="act fav" aria-pressed="false"><span>☆</span><span>收藏</span></button>
+              <button class="act copy" data-link="#feed">複製連結</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tag="法律" data-key="庭審 律師 文件 法律">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=800&q=70" alt="法庭木槌與法理書籍，對應門事件中的法律程序爆料" loading="lazy" width="800" height="500">
+            <span class="badge">程序更新</span>
+          </div>
+          <div class="card-body">
+            <h3>庭審門事件：第二次庭前會議排期變動，雙方未接受採訪</h3>
+            <p>公開紀錄顯示案件狀態欄出現更新，但細節未開放查詢。門事件吃瓜網路爆料依循文件編號整理時間順序，避免誤讀排期資訊。</p>
+            <div class="meta"><span>2026-11-29</span><span>3,318 次閱讀</span></div>
+            <div class="card-foot">
+              <button class="act like" aria-pressed="false"><span>👍</span><span class="num">176</span></button>
+              <button class="act fav" aria-pressed="false"><span>☆</span><span>收藏</span></button>
+              <button class="act copy" data-link="#feed">複製連結</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tag="影視" data-key="綜藝 剪輯 播出 影視">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1478720568477-152d9b164e26?auto=format&fit=crop&w=800&q=70" alt="攝影棚燈光與剪輯螢幕，象徵綜藝門事件的剪輯線索" loading="lazy" width="800" height="500">
+            <span class="badge">待觀察</span>
+          </div>
+          <div class="card-body">
+            <h3>剪輯門事件：節目播出片段與路透版本差異被逐格比對</h3>
+            <p>網友標出三處新增字幕與一段被刪去的互動，認為剪輯取向影響了觀眾判斷。討論仍聚焦於素材差異，而非延伸推測。</p>
+            <div class="meta"><span>2026-11-28</span><span>4,760 次閱讀</span></div>
+            <div class="card-foot">
+              <button class="act like" aria-pressed="false"><span>👍</span><span class="num">289</span></button>
+              <button class="act fav" aria-pressed="false"><span>☆</span><span>收藏</span></button>
+              <button class="act copy" data-link="#feed">複製連結</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tag="社群" data-key="粉專 關閉 留言 社群">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1611162618071-b39a2ec055fb?auto=format&fit=crop&w=800&q=70" alt="社群平台介面與通知提示，對應粉專關閉的門事件爆料" loading="lazy" width="800" height="500">
+            <span class="badge">新線索</span>
+          </div>
+          <div class="card-body">
+            <h3>粉專門事件：官方頁面鎖定留言，管理員名單悄悄變更</h3>
+            <p>歷史貼文仍可瀏覽，但互動區全面關閉。有網友發現管理員欄位少了一名成員，推測與近期門事件的處理策略有關。</p>
+            <div class="meta"><span>2026-11-27</span><span>2,644 次閱讀</span></div>
+            <div class="card-foot">
+              <button class="act like" aria-pressed="false"><span>👍</span><span class="num">132</span></button>
+              <button class="act fav" aria-pressed="false"><span>☆</span><span>收藏</span></button>
+              <button class="act copy" data-link="#feed">複製連結</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tag="消費" data-key="退款 客服 預購 消費者">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1556740738-b6a63e27c4df?auto=format&fit=crop&w=800&q=70" alt="顧客在櫃檯處理退款的場景，對應消費門事件的客服爆料" loading="lazy" width="800" height="500">
+            <span class="badge">發酵中</span>
+          </div>
+          <div class="card-body">
+            <h3>退款門事件：預購批次取消通知措辭不一，客服口徑出現落差</h3>
+            <p>不同平台收到的通知內容存在用字差異，網友整理出對照表。多數討論集中在退款流程與補償方案，門事件吃瓜網路爆料已標記為待更新。</p>
+            <div class="meta"><span>2026-11-26</span><span>3,951 次閱讀</span></div>
+            <div class="card-foot">
+              <button class="act like" aria-pressed="false"><span>👍</span><span class="num">205</span></button>
+              <button class="act fav" aria-pressed="false"><span>☆</span><span>收藏</span></button>
+              <button class="act copy" data-link="#feed">複製連結</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tag="法律" data-key="聲明 律師函 撤回 法律">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&w=800&q=70" alt="雙方在會議桌前交換文件的場景，象徵聲明與律師函線索" loading="lazy" width="800" height="500">
+            <span class="badge">已核對</span>
+          </div>
+          <div class="card-body">
+            <h3>聲明門事件：律師函曝光後原文刪修，公益帳號補上時間戳</h3>
+            <p>聲明網頁出現版本差異，修改處被截圖留存。吃瓜網友以此為基礎重建門事件發展順序，並標註哪幾項說法仍欠缺佐證。</p>
+            <div class="meta"><span>2026-11-25</span><span>4,133 次閱讀</span></div>
+            <div class="card-foot">
+              <button class="act like" aria-pressed="false"><span>👍</span><span class="num">254</span></button>
+              <button class="act fav" aria-pressed="false"><span>☆</span><span>收藏</span></button>
+              <button class="act copy" data-link="#feed">複製連結</button>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="timeline" style="background:#fff;border-block:1px solid var(--line)">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="tagline">TIMELINE</span>
+        <h2>門事件時間線：一年內的三波討論高峰</h2>
+        <p>把爆料按日期排列，才能看清發酵節奏。以下是門事件吃瓜網路爆料依公開線索整理的三個關鍵階段。</p>
+      </div>
+      <ol class="timeline">
+        <li>
+          <time datetime="2026-09-14">2026-09-14</time>
+          <h3>第一波：匿名貼文開啟討論</h3>
+          <p>一則語氣謹慎的匿名貼文出現，內容僅提到「門事件」與幾個日期。網友先以時間線推敲，尚無人指認具體對象。</p>
+        </li>
+        <li>
+          <time datetime="2026-10-22">2026-10-22</time>
+          <h3>第二波：品牌與製作方同步動作</h3>
+          <p>兩處公開活動取消、一份企劃名單調整。吃瓜網友開始交叉比對空窗期，門事件吃瓜網路爆料首次出現整理版懶人包。</p>
+        </li>
+        <li>
+          <time datetime="2026-11-30">2026-11-30</time>
+          <h3>第三波：錄音與文件同時流出</h3>
+          <p>匿名帳號與公益帳號各自釋出材料，但兩者時間軸不符。討論重點轉向來源可靠性，社群開始標記「待驗證」線索。</p>
+        </li>
+        <li>
+          <time datetime="2026-12-02">2026-12-02</time>
+          <h3>次日：官方回應留下空白</h3>
+          <p>簡短聲明未回應核心疑問，僅表示將持續關注。門事件吃瓜網路爆料將該條目設為持續追蹤，並開放網友補充可查證內容。</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="guide">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="tagline">GUIDE</span>
+        <h2>吃瓜指南：四步判斷一則網路爆料是否值得相信</h2>
+        <p>門事件吃瓜網路爆料的核心不是跟風，而是保留判斷空間。以下四個步驟適用於大多數熱門爆料。</p>
+      </div>
+      <div class="two-col">
+        <div class="panel">
+          <figure>
+            <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=900&q=70" alt="筆電與筆記本上標註時間線，示範門事件吃瓜網路爆料的查核流程" loading="lazy" width="900" height="506">
+          </figure>
+          <h3>先看時間，再看立場</h3>
+          <p>許多爭議來自時間點的錯置。先把所有聲明、貼文、修改紀錄標上時間，再判斷誰在先、誰回應。門事件吃瓜網路爆料在每則線索旁保留日期欄位，就是為了讓順序清楚。若一則爆料無法說明「什麼時候說的」，就應該先擱置。</p>
+          <p>其次看立場：同一句描述出自粉絲帳號、業內人士或公開文件，可信度並不相同。標記來源類型，能避免把轉述當成事實，也能讓吃瓜討論保持可行的節奏。</p>
+        </div>
+        <div class="panel">
+          <h3>實務四步驟</h3>
+          <ul class="step-list">
+            <li>
+              <span class="step-num">1</span>
+              <div><h4>建立時間軸</h4><p>把所有可見材料按同一時區排列，標明發佈與修改時間。</p></div>
+            </li>
+            <li>
+              <span class="step-num">2</span>
+              <div><h4>區分原始與轉述</h4><p>只把原始檔案、官方公告、公開紀錄視為一級線索。</p></div>
+            </li>
+            <li>
+              <span class="step-num">3</span>
+              <div><h4>比對矛盾處</h4><p>找出兩份材料互相衝突的細節，這通常就是門事件的關鍵。</p></div>
+            </li>
+            <li>
+              <span class="step-num">4</span>
+              <div><h4>留下待驗證標記</h4><p>無來源支持的說法標為待驗證，避免以訛傳訛。</p></div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="insight" style="background:#fff;border-block:1px solid var(--line)">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="tagline">INSIGHT</span>
+        <h2>觀點解析：門事件為何總在深夜發酵</h2>
+        <p>觀察近三個月的討論曲線，多數門事件的熱度峰值落在晚間十點至凌晨兩點。這與吃瓜社群的作息、以及帳號規避高流量時段的習慣有關。</p>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1512428559087-560fa5ceab42?auto=format&fit=crop&w=800&q=70" alt="夜間桌面與亮著的手機，對應深夜發酵的門事件爆料" loading="lazy" width="800" height="500">
+          </div>
+          <div class="card-body">
+            <h3>發佈時段與擴散速度</h3>
+            <p>深夜發佈的線索，往往在清晨前完成第一輪轉述，等到白天官方回應時，討論版本已相對定型。掌握這個節奏，比追逐單一爆點更有用。</p>
+          </div>
+        </article>
+        <article class="card">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1533750349088-cd871a92f312?auto=format&fit=crop&w=800&q=70" alt="多人圍坐討論文字圖表的會議，象徵爆料解析與觀點整理" loading="lazy" width="800" height="500">
+          </div>
+          <div class="card-body">
+            <h3>官方回應的空白也是一種資訊</h3>
+            <p>不回應、回應而不具體、只刪文不解釋，三者的傳播效果截然不同。門事件吃瓜網路爆料把回應方式單獨記錄，方便回溯比較。</p>
+          </div>
+        </article>
+        <article class="card">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1504711434969-e33886168f5c?auto=format&fit=crop&w=800&q=70" alt="新聞紙張上堆疊的截圖與註記，對應爆料後的討論整理" loading="lazy" width="800" height="500">
+          </div>
+          <div class="card-body">
+            <h3>討論區的情緒曲線</h3>
+            <p>初期以好奇為主，中期轉為指認與對立，後期則出現疲勞與要求交代。留意情緒轉折，能判斷一則門事件是否已進入尾聲。</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="tagline">FAQ</span>
+        <h2>常見疑問</h2>
+        <p>關於門事件吃瓜網路爆料的使用方式、內容標記與投稿規則，這裡整理了最常被問到的問題。</p>
+      </div>
+      <div class="faq">
+        <details open>
+          <summary>門事件吃瓜網路爆料的線索來源如何標記？</summary>
+          <p>每條線索都會附上來源性質標籤：官方公告、公開文件、媒體報導、社群貼文或匿名投稿。標籤僅描述來源類型，不代表內容已被證實，請搭配時間線一併閱讀。</p>
+        </details>
+        <details>
+          <summary>為什麼有些門事件會被標示「待驗證」？</summary>
+          <p>當一則說法只有單一來源、或來源本身有明顯修改紀錄，且無法與其他材料交叉比對時，系統會標示待驗證。這不是否定，而是提醒讀者保留判斷空間。</p>
+        </details>
+        <details>
+          <summary>收藏與點讚會影響線索排序嗎？</summary>
+          <p>目前收藏僅供個人記錄，不影響排序；點讚數反映討論熱度，作為社群互動的參考值。若想在頁面上只看自己收藏的內容，可搭配搜尋與標籤過濾。</p>
+        </details>
+        <details>
+          <summary>投稿爆料需要注意哪些規則？</summary>
+          <p>請避免提供可識別個人身分且無關公共利益的內容，也不要上傳未經處理的私密文件。投稿時註明取得管道與時間，會大幅提高線索被採用的機會。</p>
+        </details>
+        <details>
+          <summary>頁面上的爆料內容是否會持續更新？</summary>
+          <p>會。門事件吃瓜網路爆料對進行中的事件採取滾動更新，新增材料、修正錯誤與補充回應都會反映在時間線與卡片標記中，建議以最新版本為準。</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section id="join" style="background:#fff;border-block:1px solid var(--line)">
+    <div class="wrap two-col">
+      <div class="panel">
+        <h3>爆料入口：把你手上的線索交出來</h3>
+        <p>如果你在門事件中取得了可公開的截圖、公告連結或時間文件，歡迎透過投稿入口提交。我們會先確認是否可公開，再標記來源類型後納入線索庫。</p>
+        <p>投稿前請先自問三件事：這段內容能否公開？是否會牽連無關的第三方？你是否願意補充取得時間與管道？答案越清楚，線索越有價值。</p>
+        <div style="margin-top:1rem;display:flex;gap:.7rem;flex-wrap:wrap">
+          <button class="btn btn-primary" id="openJoin">填寫投稿說明</button>
+          <button class="btn" style="background:#fbfcfd;border-color:var(--line);color:var(--ink)" id="copyHome">複製本站連結</button>
+        </div>
+      </div>
+      <div class="panel">
+        <figure>
+          <img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=900&q=70" alt="團隊成員共同檢視資料並記錄，象徵門事件爆料投稿與整理" loading="lazy" width="900" height="506">
+        </figure>
+        <h3>我們如何處理熱門爆料</h3>
+        <p>收到線索後，會先比對既有時間線，再標記重複或衝突之處；可公開的部分進入線索庫，暫不宜公開的部分僅保留給內部核查使用。整個流程以「先確認、再傳播」為原則。</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h3>門事件吃瓜網路爆料</h3>
+        <p>專注整理熱門門事件線索、網友吃瓜討論與時間軸脈絡，讓每一則網路爆料都能被冷靜地閱讀與查證。</p>
+      </div>
+      <div>
+        <h3>站內導覽</h3>
+        <ul>
+          <li><a href="#feed">熱門線索</a></li>
+          <li><a href="#timeline">事件時間線</a></li>
+          <li><a href="#guide">吃瓜指南</a></li>
+          <li><a href="#insight">觀點解析</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>參與</h3>
+        <ul>
+          <li><a href="#faq">常見疑問</a></li>
+          <li><a href="#join">爆料入口</a></li>
+          <li><a href="#top">回到頁面頂部</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 門事件吃瓜網路爆料 · 各使用者觀點不代表本站立場</span>
+      <span>內容請自行查證，謹慎吃瓜</span>
+    </div>
+  </div>
+</footer>
+
+<button id="backTop" aria-label="回到頂部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* 移動端導航折疊 */
+  var navToggle=document.getElementById('navToggle');
+  var mainNav=document.getElementById('mainNav');
+  navToggle.addEventListener('click',function(){
+    var open=mainNav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded',open?'true':'false');
+    navToggle.textContent=open?'收合 ✕':'選單 ☰';
+  });
+  mainNav.addEventListener('click',function(e){
+    if(e.target.tagName==='A'&&window.innerWidth<=768){
+      mainNav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+      navToggle.textContent='選單 ☰';
+    }
+  });
+
+  /* Toast */
+  var toastEl=document.getElementById('toast');
+  var toastTimer;
+  function toast(msg){
+    toastEl.textContent=msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer=setTimeout(function(){toastEl.classList.remove('show');},2000);
+  }
+
+  /* 篩選與搜尋 */
+  var cards=Array.prototype.slice.call(document.querySelectorAll('#cardGrid .card'));
+  var chips=Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var searchInput=document.getElementById('searchInput');
+  var resultHint=document.getElementById('resultHint');
+  var activeTag='全部';
+
+  function applyFilter(){
+    var q=searchInput.value.trim().toLowerCase();
+    var shown=0;
+    cards.forEach(function(card){
+      var tag=card.getAttribute('data-tag');
+      var kw=(card.getAttribute('data-key')+' '+card.textContent).toLowerCase();
+      var okTag=(activeTag==='全部'||tag===activeTag);
+      var okQ=(q===''||kw.indexOf(q)>-1);
+      var show=okTag&&okQ;
+      card.style.display=show?'':'none';
+      if(show) shown++;
+    });
+    resultHint.textContent='顯示 '+shown+' 條線索'+(activeTag==='全部'?'':'（標籤：'+activeTag+'）');
+    if(shown===0){
+      resultHint.textContent='沒有符合「'+(q||activeTag)+'」的門事件線索，請調整關鍵字';
+    }
+  }
+  chips.forEach(function(chip){
+    chip.addEventListener('click',function(){
+      chips.forEach(function(c){c.setAttribute('aria-pressed','false');});
+      chip.setAttribute('aria-pressed','true');
+      activeTag=chip.getAttribute('data-tag');
+      applyFilter();
+    });
+  });
+  searchInput.addEventListener('input',applyFilter);
+
+  /* 點讚、收藏、複製 */
+  document.addEventListener('click',function(e){
+    var likeBtn=e.target.closest('.act.like');
+    if(likeBtn){
+      var num=likeBtn.querySelector('.num');
+      var pressed=likeBtn.getAttribute('aria-pressed')==='true';
+      var cur=parseInt(num.textContent,10)||0;
+      if(pressed){num.textContent=cur-1;likeBtn.setAttribute('aria-pressed','false');likeBtn.querySelector('span').textContent='👍';}
+      else{num.textContent=cur+1;likeBtn.setAttribute('aria-pressed','true');likeBtn.querySelector('span').textContent='❤️';}
+      return;
+    }
+    var favBtn=e.target.closest('.act.fav');
+    if(favBtn){
+      var fav=favBtn.getAttribute('aria-pressed')==='true';
+      favBtn.setAttribute('aria-pressed',fav?'false':'true');
+      favBtn.querySelector('span').textContent=fav?'☆':'★';
+      favBtn.querySelectorAll('span')[1].textContent=fav?'收藏':'已收藏';
+      toast(fav?'已取消收藏':'已加入收藏');
+      return;
+    }
+    var copyBtn=e.target.closest('.act.copy');
+    if(copyBtn){
+      var link=window.location.origin+window.location.pathname+copyBtn.getAttribute('data-link');
+      copyText(link,'已複製線索連結');
+      return;
+    }
+  });
+
+  function copyText(text,msg){
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){toast(msg);},function(){fallback(text,msg);});
+    }else{fallback(text,msg);}
+  }
+  function fallback(text,msg){
+    var ta=document.createElement('textarea');
+    ta.value=text;ta.style.position='fixed';ta.style.opacity='0';
+    document.body.appendChild(ta);ta.select();
+    try{document.execCommand('copy');toast(msg);}catch(err){toast('複製失敗，請手動複製');}
+    document.body.removeChild(ta);
+  }
+
+  /* 投稿入口 */
+  document.getElementById('openJoin').addEventListener('click',function(){
+    toast('投稿入口已開放：請於站內表單填寫來源與時間');
+    document.getElementById('searchInput').focus();
+  });
+  document.getElementById('copyHome').addEventListener('click',function(){
+    copyText(window.location.href,'已複製本站連結，可分享門事件爆料頁面');
+  });
+
+  /* 回到頂部 */
+  var backTop=document.getElementById('backTop');
+  window.addEventListener('scroll',function(){
+    if(window.scrollY>420){backTop.classList.add('show');}
+    else{backTop.classList.remove('show');}
+  },{passive:true});
+  backTop.addEventListener('click',function(){
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+})();
+</script>
+</body>
+</html>
